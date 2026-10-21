@@ -106,9 +106,9 @@ emacsWithPackages (
     ox-pandoc
     prescient
     projectile
+    quick-sdcv
     request
     scad-mode
-    sdcv
     undo-fu-session
     vertico-prescient
     visual-fill-column
