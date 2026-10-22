@@ -44,7 +44,6 @@ emacsWithPackages (
     reformatter
     smartparens
     transient
-    which-key
     wiki-summary
     wordnut
     yasnippet
@@ -113,6 +112,7 @@ emacsWithPackages (
     vertico-prescient
     visual-fill-column
     wgrep
+    which-key
     zoutline
 
     treesit-grammars.with-all-grammars
