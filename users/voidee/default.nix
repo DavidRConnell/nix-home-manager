@@ -57,6 +57,7 @@ username: imports:
         scrot
         sdcv
         spotify-player
+        sshfs
         stow
         stumpish
         tmux
