@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 let
-  myEmacs = pkgs.emacs;
+  myEmacs = pkgs.emacs-unstable;
   emacsWithPackages = (pkgs.emacsPackagesFor myEmacs).emacsWithPackages;
 in
 emacsWithPackages (
@@ -98,7 +98,6 @@ emacsWithPackages (
     org-appear
     org-cliplink
     org-contrib
-    org-pomodoro
     org-roam
     org-roam-bibtex
     org-superstar

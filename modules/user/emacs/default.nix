@@ -7,7 +7,6 @@
     statix
     nixpkgs-hammering
     readability-cli
-    emacs-lsp-booster
     proselint
     (python3.withPackages (p: [ p.python-lsp-server ]))
     matlab-language-server
@@ -36,6 +35,8 @@
     enable = true;
     package = import ./packages.nix { inherit pkgs; };
   };
-
-  services.emacs.enable = true;
+  services.emacs = {
+    enable = true;
+    package = import ./packages.nix { inherit pkgs; };
+  };
 }
