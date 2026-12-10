@@ -2,12 +2,17 @@
 
 let
   mountpoint = "/backup";
-  device = "/dev/disk/by-label/backup";
-in {
+  device = "/dev/disk/by-label/backup-internal";
+in
+{
   fileSystems."${mountpoint}" = {
     device = "${device}";
     fsType = "ext4";
-    options = [ "x-systemd.automount" "noauto" ];
+    options = [
+      "x-systemd.automount"
+      "noauto"
+      "x-systemd.idle-timeout=5m"
+    ];
   };
 
   services.restic.backups.local = {
@@ -16,7 +21,14 @@ in {
     passwordFile = "/etc/nixos/keys/restic-password";
     initialize = true;
     extraBackupArgs = [ "--no-scan" ]; # Can't see progress anyway
-    timerConfig = { OnCalendar = "06:00"; };
-    exclude = [ "/data/jellyfin/lib/data" ];
+    pruneOpts = [
+      "--keep-daily 7"
+      "--keep-weekly 4"
+      "--keep-monthly 12"
+      "--keep-yearly 100"
+    ];
+    timerConfig = {
+      OnCalendar = "Mon *-*-* 00:11:00";
+    };
   };
 }
