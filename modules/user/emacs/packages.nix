@@ -110,6 +110,7 @@ emacsWithPackages (
     undo-fu-session
     vertico-prescient
     visual-fill-column
+    which-key
     wgrep
     which-key
     zoutline
