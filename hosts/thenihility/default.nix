@@ -10,8 +10,8 @@
     loader = {
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
-      grub.device = "/dev/sda";
     };
+
     enableContainers = false;
     kernelModules = [ "kvm-intel" ];
     tmp.cleanOnBoot = true;
@@ -84,6 +84,14 @@
   };
 
   security.pki.certificateFiles = [ ../../ca-certs/olympus.crt ];
+
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = false;
+  };
+
+  services.blueman.enable = true;
+
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;

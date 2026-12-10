@@ -15,10 +15,11 @@
   boot.loader = {
     systemd-boot.enable = true;
     efi.canTouchEfiVariables = true;
-    grub.device = "/dev/sda";
   };
 
   boot.tmp.cleanOnBoot = true;
+  boot.initrd.systemd.tpm2.enable = false;
+  systemd.tpm2.enable = false;
 
   virtualisation.docker.enable = true;
 
@@ -28,12 +29,11 @@
   networking = {
     hostName = "olympus";
     useDHCP = false;
-    interfaces.enp2s0.useDHCP = true;
+    interfaces.enp0s31f6.useDHCP = true;
     firewall.enable = true;
   };
 
   powerManagement.powertop.enable = true;
-
   services.xserver.enable = false;
 
   environment.systemPackages = with pkgs; [
