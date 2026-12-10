@@ -6,6 +6,7 @@
       neovim
       tree
       difftastic
+      direnv
     ]
   );
 
