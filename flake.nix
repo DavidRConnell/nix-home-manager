@@ -6,7 +6,7 @@
       type = "github";
       owner = "NixOS";
       repo = "nixpkgs";
-      ref = "nixos-26.05";
+      ref = "nixos-26.11";
     };
 
     nixpkgs-unstable = {
@@ -20,7 +20,7 @@
       type = "github";
       owner = "nix-community";
       repo = "home-manager";
-      ref = "release-26.05";
+      ref = "release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -59,8 +59,6 @@
         config.allowUnfreePredicate =
           pkg:
           builtins.elem (pkgs.lib.getName pkg) [
-            "zoom"
-            "aspell-dict-en-science"
             "nvidia-x11"
             "cuda-merged"
             "cuda_cuobjdump"
@@ -277,11 +275,13 @@
             {
               name = "gitea";
               id = 6;
+              tls = true;
             }
             {
               name = "searx";
               id = 7;
               package = unstable.searxng;
+              tls = true;
             }
           ];
         };

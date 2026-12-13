@@ -22,13 +22,7 @@ username: imports:
       with pkgs;
       [
         alacritty
-        (aspellWithDicts (
-          dicts: with dicts; [
-            en
-            en-computers
-            en-science
-          ]
-        ))
+        (aspellWithDicts (dicts: with dicts; [ en ]))
         binutils
         cachix
         caffeine-ng
@@ -52,7 +46,6 @@ username: imports:
         restic
         ripgrep
         rsync
-        rustdesk-flutter
         sbcl
         scrot
         sdcv
@@ -73,7 +66,6 @@ username: imports:
         yt-dlp
         zathura
         zip
-        zoom-us
       ]
     );
   };
@@ -201,15 +193,7 @@ username: imports:
 
   systemd.user.sessionVariables = {
     # TEMP HACK while enchant can't find dictionaries.
-    ASPELL_CONF = "dict-dir ${
-      pkgs.aspellWithDicts (
-        dicts: with dicts; [
-          en
-          en-computers
-          en-science
-        ]
-      )
-    }/lib/aspell";
+    ASPELL_CONF = "dict-dir ${pkgs.aspellWithDicts (dicts: with dicts; [ en ])}/lib/aspell";
   };
 
   xdg = {

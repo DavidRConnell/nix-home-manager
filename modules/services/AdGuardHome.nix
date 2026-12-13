@@ -1,6 +1,16 @@
-{ name, subdomain ? name, users, uid, port, hostAddress, localAddress }:
-let unboundPort = 5353;
-in {
+{
+  name,
+  subdomain ? name,
+  users,
+  uid,
+  port,
+  hostAddress,
+  localAddress,
+}:
+let
+  unboundPort = 5353;
+in
+{
   containers."${subdomain}" = {
     inherit hostAddress localAddress;
     autoStart = true;
@@ -34,19 +44,21 @@ in {
     config = { config, pkgs, ... }: {
       inherit users;
 
-      environment = { systemPackages = with pkgs; [ dig ]; };
+      environment = {
+        systemPackages = with pkgs; [ dig ];
+      };
 
       services.adguardhome = {
         enable = true;
         mutableSettings = true;
-        host = localAddress;
-        port = port;
         settings = {
-          users = [{
-            name = "voidee";
-            password =
-              "$2a$10$Hoxzo9u2FMDGtHXMzDwLSO16FS1HZZ4GkldmH1F71ZSiihsk6E.HG";
-          }];
+          http.address = "{localaddress}:${(builtins.toString port)}";
+          users = [
+            {
+              name = "voidee";
+              password = "$2a$10$Hoxzo9u2FMDGtHXMzDwLSO16FS1HZZ4GkldmH1F71ZSiihsk6E.HG";
+            }
+          ];
           statistics = {
             enabled = true;
             interval = "168h";
@@ -103,43 +115,37 @@ in {
           filters = [
             {
               enabled = true;
-              url =
-                "https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt";
+              url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt";
               name = "AdGuard DNS filter";
               id = 1;
             }
             {
               enabled = true;
-              url =
-                "https://adguardteam.github.io/HostlistsRegistry/assets/filter_32.txt";
+              url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_32.txt";
               name = "The NoTracking blocklist";
               id = 1671249892;
             }
             {
               enabled = true;
-              url =
-                "https://adguardteam.github.io/HostlistsRegistry/assets/filter_9.txt";
+              url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_9.txt";
               name = "The Big List of Hacked Malware Web Sites";
               id = 1671249896;
             }
             {
               enabled = true;
-              url =
-                "https://adguardteam.github.io/HostlistsRegistry/assets/filter_7.txt";
+              url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_7.txt";
               name = "Perflyst and Dandelion Sprout's Smart-TV Blocklist";
               id = 1671390993;
             }
             {
               enabled = true;
-              url =
-                "https://raw.githubusercontent.com/DandelionSprout/adfilt/master/LegitimateURLShortener.txt";
+              url = "https://raw.githubusercontent.com/DandelionSprout/adfilt/master/LegitimateURLShortener.txt";
               name = "Dandelion Sprout's Actually Legitimate URL Shortener";
               id = 1684246773;
             }
             {
               enabled = true;
-              url =
-                "https://raw.githubusercontent.com/DandelionSprout/adfilt/master/ClearURLs%20for%20uBo/clear_urls_uboified.txt";
+              url = "https://raw.githubusercontent.com/DandelionSprout/adfilt/master/ClearURLs%20for%20uBo/clear_urls_uboified.txt";
               name = "Dandelion Sprout's ClearURLs for uBo";
               id = 1684246774;
             }
@@ -151,8 +157,7 @@ in {
             }
             {
               enabled = true;
-              url =
-                "https://adguardteam.github.io/HostlistsRegistry/assets/filter_27.txt";
+              url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_27.txt";
               name = "OISD Blocklist Big";
               id = 1684246776;
             }
@@ -199,7 +204,11 @@ in {
 
       networking.firewall = {
         enable = true;
-        allowedTCPPorts = [ 53 80 port ];
+        allowedTCPPorts = [
+          53
+          80
+          port
+        ];
         allowedUDPPorts = [ 53 ];
       };
     };

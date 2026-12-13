@@ -31,7 +31,7 @@
         group = name;
         stateDir = "/var/lib/${name}";
         settings.server = {
-          DOMAIN = "${subdomain}.${tld}";
+          ROOT_URL = "https://${subdomain}.${tld}";
           HTTP_PORT = port;
           HTTP_ADDR = localAddress;
         };

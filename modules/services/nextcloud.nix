@@ -30,7 +30,7 @@
 
       services.nextcloud = {
         enable = true;
-        package = pkgs.nextcloud33;
+        package = pkgs.nextcloud35;
         hostName = "${subdomain}.${tld}";
         https = true;
         home = "/var/lib/${name}";
@@ -59,10 +59,9 @@
           dbtype = "pgsql";
           dbname = "nextcloud";
           dbuser = "nextcloud";
-
-          adminpassFile = "${pkgs.writeText "adminpass" "test123"}";
         };
       };
+      services.postgresql.package = pkgs.postgresql_18;
 
       system.stateVersion = "22.05";
 

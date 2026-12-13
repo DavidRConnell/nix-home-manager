@@ -30,8 +30,10 @@
         enable = true;
         user = name;
         dataDir = "/var/lib/${name}";
-        settings.Port = port;
-        tokenKeyFile = "/etc/nixos/key.txt";
+        settings = {
+          Port = port;
+          TokenKey = "/etc/nixos/key.txt";
+        };
       };
 
       system.stateVersion = "22.05";
