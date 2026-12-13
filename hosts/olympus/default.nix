@@ -33,6 +33,16 @@
     firewall.enable = true;
   };
 
+  fileSystems."/data" = {
+    device = "/dev/disk/by-label/datastore";
+    fsType = "ext4";
+    options = [
+      "defaults"
+      "noatime"
+      "nofail"
+    ];
+  };
+
   powerManagement.powertop.enable = true;
   services.xserver.enable = false;
 
